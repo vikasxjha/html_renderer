@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML Decoder & Renderer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>HTML Decoder & Renderer</h1>
+        <p>Decode and render HTML entities, base64, and URI-encoded content</p>
+      </header>
+
+      <main>
+        <section class="input-section">
+          <h2>Input</h2>
+
+          <div class="input-tabs">
+            <button class="tab-button active" data-tab="textarea">
+              Text Input
+            </button>
+            <button class="tab-button" data-tab="file">File Upload</button>
+          </div>
+
+          <div class="tab-content" id="textarea-tab">
+            <textarea
+              id="input-text"
+              placeholder="Paste your encoded HTML here..."
+              rows="8"
+            ></textarea>
+          </div>
+
+          <div class="tab-content hidden" id="file-tab">
+            <div class="file-upload-area" id="file-upload">
+              <input type="file" id="file-input" accept=".html,.txt" hidden />
+              <div class="upload-text">
+                <p>Click to upload a file or drag and drop</p>
+                <p class="upload-hint">Supports .html and .txt files</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="encoding-options">
+            <label for="encoding-select">Encoding Type:</label>
+            <select id="encoding-select">
+              <option value="auto">Auto-detect</option>
+              <option value="html-entities">HTML Entities</option>
+              <option value="base64">Base64</option>
+              <option value="uri">URI Encoding</option>
+              <option value="unicode">Unicode Escapes</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button id="decode-btn" class="primary-btn">Decode & Render</button>
+            <button id="clear-btn" class="secondary-btn">Clear</button>
+          </div>
+        </section>
+
+        <section class="output-section">
+          <h2>Output</h2>
+
+          <div class="output-tabs">
+            <button class="tab-button active" data-tab="rendered">
+              Rendered
+            </button>
+            <button class="tab-button" data-tab="decoded">Decoded HTML</button>
+          </div>
+
+          <div class="tab-content" id="rendered-tab">
+            <div class="preview-container">
+              <iframe
+                id="preview-frame"
+                sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="tab-content hidden" id="decoded-tab">
+            <div class="code-container">
+              <pre><code id="decoded-html"></code></pre>
+              <button id="copy-btn" class="copy-btn" title="Copy to clipboard">
+                📋
+              </button>
+              <button
+                id="download-btn"
+                class="download-btn"
+                title="Download HTML"
+              >
+                ⬇️
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="status-bar">
+          <span id="status-message">Ready</span>
+          <span id="detection-result"></span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <!-- <script src="debug.js"></script> -->
+  </body>
+</html>

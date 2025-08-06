@@ -1,0 +1,20 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Development files
+*.log
+.vscode/
+.idea/
+
+# Test files
+test.js
+debug.js
+simple-script.js
+compatible-script.js
+script-backup.js
